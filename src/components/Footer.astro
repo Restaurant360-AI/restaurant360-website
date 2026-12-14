@@ -1,3 +1,11 @@
+---
+import { TRACKING_ENABLED } from '../config/analytics';
+interface Props {
+  /** '#contact' on pages with a contact form, '/#contact' elsewhere. */
+  contactHref?: string;
+}
+const { contactHref = '#contact' } = Astro.props;
+---
 <footer class="site-footer">
   <div class="container foot-grid">
     <div class="foot-brand">
@@ -31,7 +39,7 @@
     <div>
       <h4>Get started</h4>
       <ul>
-        <li><a href="#contact">Book a free review</a></li>
+        <li><a href={contactHref}>Book a free review</a></li>
         <li><a href="https://app.restaurant360ai.com/">Customer log in</a></li>
         <li><a href="mailto:inquiry@restaurant360ai.com">inquiry@restaurant360ai.com</a></li>
       </ul>
@@ -41,6 +49,11 @@
   <div class="container foot-bottom">
     <p>&copy; 2026 Restaurant360 AI. All rights reserved.</p>
     <p>Sample data shown in product previews. Pricing is per location.</p>
+    <nav class="foot-legal" aria-label="Legal">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      {TRACKING_ENABLED && <a href="/privacy/#cookies" data-consent-open>Cookie settings</a>}
+    </nav>
   </div>
 </footer>
 
@@ -74,6 +87,9 @@
     font-size: 0.82rem;
     color: #7ea397;
   }
+  .foot-legal { display: flex; gap: 18px; }
+  .foot-legal a { color: #9ec0b5; }
+  .foot-legal a:hover { color: var(--brand-hover); }
   @media (max-width: 860px) {
     .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  canonicalPath: string;
+  effective: string;
+}
+
+const { title, heading, description, canonicalPath, effective } = Astro.props;
+---
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} hasContactForm={false}>
+  <section class="section legal-wrap">
+    <div class="container legal">
+      <p class="eyebrow">Legal</p>
+      <h1>{heading}</h1>
+      <p class="fine">Effective {effective}</p>
+      <slot />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-wrap { padding-top: 56px; }
+  .legal { max-width: 760px; }
+  .legal h1 { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 6px; }
+  .legal :global(h2) { font-size: 1.35rem; margin: 40px 0 12px; scroll-margin-top: 96px; }
+  .legal :global(h3) { font-size: 1.05rem; margin: 22px 0 8px; }
+  .legal :global(p),
+  .legal :global(li) { line-height: 1.7; color: var(--text); }
+  .legal :global(ul) { padding-left: 1.3rem; display: grid; gap: 6px; }
+  .legal :global(a) { color: var(--brand-ink); text-decoration: underline; }
+  .legal :global(table) { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+  .legal :global(th),
+  .legal :global(td) { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .legal :global(th) { background: var(--gray); font-weight: 600; }
+  @media (max-width: 600px) {
+    .legal :global(table) { display: block; overflow-x: auto; }
+  }
+</style>

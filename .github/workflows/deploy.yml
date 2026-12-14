@@ -29,6 +29,12 @@ jobs:
         run: npm ci
       - name: Build Astro site
         run: npm run build
+        env:
+          # Public Google tag IDs from repository variables (empty = no tracking).
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
+          PUBLIC_ADS_ID: ${{ vars.PUBLIC_ADS_ID }}
+          PUBLIC_ADS_LEAD_LABEL: ${{ vars.PUBLIC_ADS_LEAD_LABEL }}
+          PUBLIC_GSC_VERIFICATION: ${{ vars.PUBLIC_GSC_VERIFICATION }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

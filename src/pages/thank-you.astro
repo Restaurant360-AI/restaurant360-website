@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GA4_ID, ADS_LEAD_SEND_TO } from '../config/analytics';
+---
+<BaseLayout
+  title="Thanks — we'll be in touch | Restaurant360 AI"
+  description="Thanks for requesting a free review from Restaurant360 AI. Here is what happens next."
+  canonicalPath="/thank-you/"
+  noindex
+  hasContactForm={false}
+>
+  <section class="hero">
+    <div class="container ty">
+      <img class="ty-chef" src="/images/chef-thumbs.svg" alt="" width="200" height="221" />
+      <p class="eyebrow">Request received</p>
+      <h1>Thanks, we'll be in touch within one business day</h1>
+      <p class="lead">A member of our team will reply to the email you gave us to set up your free review.</p>
+
+      <ol class="ty-steps">
+        <li><b>We reply</b> and agree a short call at a time that suits you.</li>
+        <li><b>We connect one store</b> with you: POS, distributor invoices, reviews. Nothing technical on your end.</li>
+        <li><b>You see your real numbers:</b> true prime cost, invoice price creep, labor and catering opportunities.</li>
+      </ol>
+
+      <div class="cta-row ty-cta">
+        <a class="btn btn-primary" href="/">Back to home</a>
+        <a class="btn btn-ghost" href="/cater360/">Explore Cater360</a>
+        <a class="btn btn-ghost" href="/mise/">Explore Mise</a>
+      </div>
+      <p class="fine">Something urgent? Email <a class="inline-link" href="mailto:inquiry@restaurant360ai.com">inquiry@restaurant360ai.com</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ty { max-width: 760px; text-align: center; }
+  .ty-chef { width: 150px; height: auto; margin: 0 auto 12px; display: block; }
+  .ty .lead { margin-left: auto; margin-right: auto; }
+  .ty-steps {
+    text-align: left;
+    margin: 32px auto;
+    padding: 24px 24px 24px 48px;
+    max-width: 600px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    display: grid;
+    gap: 12px;
+    line-height: 1.55;
+  }
+  .ty-cta { justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+</style>
+
+<!-- Lead conversion: fires once per real submission (the form sets r360_lead_pending). -->
+<script is:inline define:vars={{ GA4_ID, ADS_LEAD_SEND_TO }}>
+  (function () {
+    var pending = null;
+    try {
+      pending = JSON.parse(sessionStorage.getItem('r360_lead_pending') || 'null');
+      sessionStorage.removeItem('r360_lead_pending');
+    } catch (e) {}
+    // Ignore direct visits, refreshes, and stale flags (older than 10 minutes).
+    if (!pending || Date.now() - (pending.at || 0) > 10 * 60 * 1000) return;
+    if (typeof window.gtag !== 'function') return;
+
+    var src = new URLSearchParams(window.location.search).get('src') || '';
+    if (ADS_LEAD_SEND_TO) {
+      window.gtag('event', 'conversion', { send_to: ADS_LEAD_SEND_TO });
+    }
+    if (GA4_ID) {
+      window.gtag('event', 'generate_lead', {
+        form_location: src.slice(0, 100),
+        interest: String(pending.interest || '').slice(0, 100),
+      });
+    }
+  })();
+</script>

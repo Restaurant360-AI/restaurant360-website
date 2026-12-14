@@ -2,14 +2,28 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import {
+  GA4_ID,
+  ADS_ID,
+  GSC_VERIFICATION,
+  TRACKING_ENABLED,
+  GTAG_LOADER_ID,
+  CONSENT_KEY,
+} from '../config/analytics';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  /** Keep the page out of search results (e.g. /thank-you/). */
+  noindex?: boolean;
+  /** Pages without a ContactSection point header/footer CTAs at the home page form. */
+  hasContactForm?: boolean;
 }
 
-const { title, description, canonicalPath = '/' } = Astro.props;
+const { title, description, canonicalPath = '/', noindex = false, hasContactForm = true } = Astro.props;
+const contactHref = hasContactForm ? '#contact' : '/#contact';
 const canonicalUrl = new URL(canonicalPath, 'https://restaurant360ai.com').toString();
 ---
 <!doctype html>
@@ -21,6 +35,8 @@ const canonicalUrl = new URL(canonicalPath, 'https://restaurant360ai.com').toStr
   <meta name="description" content={description} />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href={canonicalUrl} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  {GSC_VERIFICATION && <meta name="google-site-verification" content={GSC_VERIFICATION} />}
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180x180.png" />
@@ -32,13 +48,44 @@ const canonicalUrl = new URL(canonicalPath, 'https://restaurant360ai.com').toStr
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href="/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
+  {TRACKING_ENABLED && (
+    <>
+      {/* Consent Mode v2: deny by default, then restore a stored choice, before gtag.js loads. */}
+      <script is:inline define:vars={{ GA4_ID, ADS_ID, CONSENT_KEY }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          wait_for_update: 500,
+        });
+        var stored = null;
+        try { stored = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+            analytics_storage: 'granted',
+          });
+        }
+        gtag('js', new Date());
+        if (GA4_ID) gtag('config', GA4_ID);
+        if (ADS_ID) gtag('config', ADS_ID);
+      </script>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GTAG_LOADER_ID}`}></script>
+    </>
+  )}
 </head>
 <body>
-  <Header />
+  <Header contactHref={contactHref} />
   <main id="top">
     <slot />
   </main>
-  <Footer />
+  <Footer contactHref={contactHref} />
+  {TRACKING_ENABLED && <ConsentBanner />}
   <script>
     document.querySelectorAll('[data-tabs-root]').forEach((root) => {
       const tabs = root.querySelectorAll<HTMLButtonElement>('[data-tab]');

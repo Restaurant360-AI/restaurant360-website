@@ -27,3 +27,20 @@ npm run preview  # Preview production build
 ## GitHub Pages Deployment
 
 In repository Settings → Pages, set **Source** to **GitHub Actions**. Pushing to `main` runs `.github/workflows/deploy.yml`, builds `dist/` (including `CNAME`, `robots.txt`, and `sitemap-index.xml`), and deploys to `restaurant360ai.com`.
+
+## Analytics, ads and consent
+
+Google tags are configured at build time from repository **variables** (Settings → Secrets and variables → Actions →
+Variables). They're public IDs, not secrets:
+
+| Variable | Example | Effect |
+|---|---|---|
+| `PUBLIC_GA4_ID` | `G-XXXXXXX` | Loads gtag.js with GA4 and shows the cookie consent banner |
+| `PUBLIC_ADS_ID` | `AW-XXXXXXXXX` | Configures Google Ads on every page |
+| `PUBLIC_ADS_LEAD_LABEL` | `AbC-dEfGh` | With `PUBLIC_ADS_ID`, fires the lead conversion on `/thank-you/` |
+| `PUBLIC_GSC_VERIFICATION` | token | Emits the Search Console `google-site-verification` meta tag |
+
+When the variables are empty, the site sends no tracking data and shows no banner. Consent Mode v2 defaults everything to
+`denied` until the visitor clicks Accept. After a successful contact-form submit, the visitor is redirected to
+`/thank-you/?src=<page>`, which fires `conversion` and `generate_lead` once per real submission. Refreshing the page or
+visiting it directly doesn't fire them again. Try it locally with `PUBLIC_GA4_ID=G-TEST123 npm run dev`.
