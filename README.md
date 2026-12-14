@@ -1,22 +1,29 @@
-# Restaurant360 website
+# Restaurant360 AI Website
 
-Marketing site for [Restaurant360 AI](https://github.com/Restaurant360-AI/restaurant360-ai), served at
-`restaurant360ai.com` through GitHub Pages.
+Marketing site for [Restaurant360 AI](https://restaurant360ai.com), built with **Astro** and deployed to GitHub Pages via `.github/workflows/deploy.yml`.
 
-This repository is public. Keep it to marketing content only: no internal documentation, credentials or customer data.
-The application lives in `restaurant360-ai`, and DNS for the domain is managed in `restaurant360-infra`.
+This repository is public. Keep it to marketing content only: no internal documentation, credentials, or customer data.
 
-Status: live marketing page.
+## Structure
 
-## Design
+Hub-and-spoke multi-page site covering the full AI-First Restaurant Operating System:
+- `/` — Overview homepage (AI-first philosophy, human-in-the-loop guardrails, 6-module hub, ecosystem, FAQ, contact)
+- `/sales/` — Sales, Prime Cost & Optimization
+- `/cogs/` — COGS, Inventory & Price Watchdog
+- `/mise/` — Worker Scheduling with Mise
+- `/reputation/` — Reputation Management
+- `/cater360/` — Cater360 CRM & AI Lead Generation (standalone-capable)
+- `/ask-360/` — Ask 360 & Autonomous Agents
 
-Light theme modeled on a clean, single-page product layout: soft gradient hero, colored panels with product
-illustrations, pill buttons, and a short contact form. The brand colors come from the app (emerald `#10b981`, deep ink
-`#0a2a22`). Headlines use Poppins, self-hosted in `fonts/` (SIL Open Font License), so visitors make no Google Fonts
-requests. Illustrations in `images/` are SVG with sample data and are labeled as such.
+## Local Development
 
-## Mascot
+```bash
+npm install
+npm run dev      # Start local dev server
+npm run build    # Production static build -> dist/
+npm run preview  # Preview production build
+```
 
-A chubby cartoon chef wearing the same toque as the logo (puffy crown, banded base). He is original artwork drawn as SVG
-(`images/chef-*.svg`), in poses for the hero, the three intro cards, a "peek" over each feature panel, and the contact
-section. The share image (`images/og-image.png`) includes him. Decorative images use empty `alt` text.
+## GitHub Pages Deployment
+
+In repository Settings → Pages, set **Source** to **GitHub Actions**. Pushing to `main` runs `.github/workflows/deploy.yml`, builds `dist/` (including `CNAME`, `robots.txt`, and `sitemap-index.xml`), and deploys to `restaurant360ai.com`.

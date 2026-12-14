@@ -1,0 +1,87 @@
+<div class="mockup" data-tabs-root>
+  <div class="mockup-bar">
+    <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span>COGS &amp; Price Watchdog — Sysco Delivery</span>
+    <span class="pill pill-rose">2 Price Alerts</span>
+  </div>
+
+  <div class="mockup-body">
+    <div class="mock-tabs cogs-tabs" role="tablist">
+      <button type="button" class="mock-tab active" role="tab" aria-selected="true" data-tab="invoice">Invoice Watchdog</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="depletion">Inventory Depletion</button>
+    </div>
+
+    <div data-panel="invoice">
+      <div class="inv-table">
+        <div class="inv-row inv-head"><span>Line Item</span><span>Invoiced</span><span>vs. 90d Avg</span></div>
+        <div class="inv-row alert">
+          <span><strong>Chicken Breast, 40 lb</strong><small>Catch-weight: 39.4 lb verified</small></span>
+          <span>$2.27/lb</span>
+          <span class="pill pill-rose">+8.1%</span>
+        </div>
+        <div class="inv-row alert">
+          <span><strong>Clear Frying Oil, 35 lb</strong><small>Case pack · Sysco</small></span>
+          <span>$41.90</span>
+          <span class="pill pill-amber">+6.4%</span>
+        </div>
+        <div class="inv-row">
+          <span><strong>28 oz Bowl &amp; Lid (300 ct)</strong><small>Paper &amp; Packaging</small></span>
+          <span>$58.20</span>
+          <span class="pill pill-green">-1.2%</span>
+        </div>
+      </div>
+    </div>
+
+    <div data-panel="depletion" hidden>
+      <div class="dep-list">
+        <div class="dep-row">
+          <div><strong>Chicken Breast (lb)</strong><small>Est. 2.1 days on hand · Order Tue</small></div>
+          <span class="pill pill-amber">Low Par</span>
+        </div>
+        <div class="dep-row">
+          <div><strong>Jasmine Rice (50 lb bag)</strong><small>Est. 5.4 days on hand · On track</small></div>
+          <span class="pill pill-green">Healthy</span>
+        </div>
+        <div class="dep-row">
+          <div><strong>Takeout Containers (cs)</strong><small>Est. 1.6 days on hand · Catering Fri</small></div>
+          <span class="pill pill-rose">Reorder Now</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-caption">
+    <span>Auto-ingested on delivery · Catch-weight checked</span>
+    <span>Sample data</span>
+  </div>
+</div>
+
+<style>
+  .cogs-tabs { margin-bottom: 14px; }
+  .inv-table { display: grid; gap: 8px; }
+  .inv-row {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr 0.7fr;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--gray);
+    font-size: 0.82rem;
+  }
+  .inv-head { background: transparent; padding: 2px 12px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .inv-row.alert { background: #fff7f8; border: 1px solid #fecdd3; }
+  .inv-row small { display: block; font-size: 0.72rem; color: var(--muted); }
+  .dep-list { display: grid; gap: 10px; }
+  .dep-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--gray);
+    font-size: 0.84rem;
+  }
+  .dep-row small { display: block; font-size: 0.74rem; color: var(--muted); }
+</style>

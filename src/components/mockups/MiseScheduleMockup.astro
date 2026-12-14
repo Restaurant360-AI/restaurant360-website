@@ -1,0 +1,98 @@
+<div class="mockup" data-tabs-root>
+  <div class="mockup-bar">
+    <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span>Mise — AI Schedule Generator</span>
+    <span class="pill pill-green">Draft Ready for Review</span>
+  </div>
+
+  <div class="mockup-body">
+    <div class="mock-tabs mise-tabs" role="tablist">
+      <button type="button" class="mock-tab active" role="tab" aria-selected="true" data-tab="draft">1. AI Draft &amp; Diff</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="tweak">2. Plain-English Tweak</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="publish">3. Publish &amp; SMS</button>
+    </div>
+
+    <div data-panel="draft">
+      <div class="mise-kpis">
+        <div><span>Projected Labor</span><strong>24.6%</strong><small>-2.8 pts vs. last wk</small></div>
+        <div><span>Overtime Hours</span><strong>0.0 hrs</strong><small>Hard cap respected</small></div>
+        <div><span>Coverage Score</span><strong>100%</strong><small>BOH &amp; FOH met</small></div>
+      </div>
+      <div class="grid-sched">
+        <div class="sched-row"><span><strong>Alex R.</strong> (BOH / Cross-trained)</span><span>Mon–Fri · 36h</span><span class="pill pill-green">No OT</span></div>
+        <div class="sched-row"><span><strong>Maya T.</strong> (FOH Lead)</span><span>Tue–Sat · 34h</span><span class="pill pill-green">Avail. matched</span></div>
+        <div class="sched-row"><span><strong>Devon K.</strong> (BOH Prep)</span><span>Thu–Sun · 26h</span><span class="pill pill-sky">Time-off Wed</span></div>
+      </div>
+    </div>
+
+    <div data-panel="tweak" hidden>
+      <div class="tweak-prompt">"Give Maya Sunday off and add an extra FOH opener Friday for the 11:30 AM catering pickup."</div>
+      <div class="tweak-reply">
+        <span class="pill pill-green">Draft updated · +0.3% labor</span>
+        <p>Reassigned Sunday FOH to Sam (within 32h target, 0 OT) and added Jordan 10:30a–2:30p Friday for catering handoff. Raw wages stay private server-side.</p>
+      </div>
+    </div>
+
+    <div data-panel="publish" hidden>
+      <div class="pub-box">
+        <strong>Nothing surprises your team</strong>
+        <p>Review the exact diff against existing shifts. When you click <strong>Publish</strong>:</p>
+        <ul>
+          <li>Published shifts update in the web &amp; mobile schedule</li>
+          <li>Employees receive a clean SMS shift digest</li>
+          <li>One-click printable PDF ready for the back-office wall</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-caption">
+    <span>OR-Tools CP-SAT solver + Gemini rationale · Wage-private</span>
+    <span>Sample data</span>
+  </div>
+</div>
+
+<style>
+  .mise-tabs { margin-bottom: 14px; }
+  .mise-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mise-kpis > div { padding: 10px; border-radius: 10px; background: var(--brand-tint); border: 1px solid #a7f3d0; }
+  .mise-kpis span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .mise-kpis strong { display: block; font-size: 1.2rem; color: var(--ink); line-height: 1.2; }
+  .mise-kpis small { font-size: 0.7rem; color: var(--brand-ink); font-weight: 600; }
+  .grid-sched { display: grid; gap: 7px; }
+  .sched-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--gray);
+    font-size: 0.8rem;
+  }
+  .tweak-prompt {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .tweak-reply {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--brand-tint);
+    border: 1px solid #a7f3d0;
+    font-size: 0.82rem;
+  }
+  .tweak-reply p { margin-top: 8px; color: var(--ink); }
+  .pub-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--gray);
+    border: 1px solid var(--line);
+    font-size: 0.84rem;
+  }
+  .pub-box ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 5px; color: var(--muted); }
+</style>

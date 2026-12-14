@@ -1,0 +1,139 @@
+<div class="mockup" data-tabs-root>
+  <div class="mockup-bar">
+    <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span>Restaurant360 AI — Store Command</span>
+    <span class="pill pill-green">AI Active · Human Approved</span>
+  </div>
+
+  <div class="mockup-body">
+    <div class="mock-tabs hero-tabs" role="tablist" aria-label="Platform capabilities preview">
+      <button type="button" class="mock-tab active" role="tab" aria-selected="true" data-tab="prime">Prime Cost</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="mise">Mise Schedule</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="cater">Cater360</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="ask">Ask 360</button>
+    </div>
+
+    <div class="tab-panel" data-panel="prime">
+      <div class="kpi-strip">
+        <div class="kpi">
+          <span>Food Cost</span>
+          <strong>24.1%</strong>
+          <em class="ok">Target ≤25%</em>
+        </div>
+        <div class="kpi">
+          <span>Paper</span>
+          <strong>4.2%</strong>
+          <em class="ok">Target ≤4.5%</em>
+        </div>
+        <div class="kpi">
+          <span>True Labor</span>
+          <strong>26.4%</strong>
+          <em class="ok">Incl. GM salary</em>
+        </div>
+        <div class="kpi kpi-hi">
+          <span>Prime Cost</span>
+          <strong>54.7%</strong>
+          <em class="ok">5.3 pts under ceiling</em>
+        </div>
+      </div>
+      <div class="mini-alert">
+        <span class="pill pill-amber">Price Watchdog</span>
+        <p><strong>Sysco Chicken Breast (40 lb):</strong> $2.27/lb (+8.1% vs. 90-day avg). Est. +$195/mo impact if unaddressed.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="mise" hidden>
+      <div class="mise-top">
+        <div>
+          <strong>Next Week Draft · Mon–Sun</strong>
+          <p class="sub">Forecasted 1,420 orders (+6% YoY) · OR-Tools solved in 2.4s</p>
+        </div>
+        <span class="pill pill-green">-14.5 OT hrs saved</span>
+      </div>
+      <div class="shift-list">
+        <div class="shift-row"><span>Thu Lunch (11a–3p)</span><span>3 BOH · 2 FOH</span><strong class="ok">22.8% labor</strong></div>
+        <div class="shift-row"><span>Fri Dinner Rush (5p–9p)</span><span>4 BOH · 3 FOH</span><strong class="ok">24.1% labor</strong></div>
+        <div class="shift-row"><span>Sat Close (6p–10p)</span><span>3 BOH · 2 FOH</span><strong class="ok">0 OT risk</strong></div>
+      </div>
+      <div class="mini-alert">
+        <span class="pill pill-sky">Manager Gate</span>
+        <p>Draft waits for your diff review before writing to published shifts or texting staff.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="cater" hidden>
+      <div class="mise-top">
+        <div>
+          <strong>AI Territory Scout · 5-Mile Ring</strong>
+          <p class="sub">4 new high-fit corporate leads found with cited public sources</p>
+        </div>
+        <span class="pill pill-green">$18.4k pipeline</span>
+      </div>
+      <div class="shift-list">
+        <div class="shift-row"><span><strong>Summit Ortho Clinic</strong> (2.1 mi)</span><span>85 staff · Cited</span><span class="pill pill-green">Quote ready</span></div>
+        <div class="shift-row"><span><strong>RiverPoint Logistics</strong> (3.4 mi)</span><span>Repeat VIP · $4.2k LTV</span><span class="pill pill-amber">Due to reorder</span></div>
+        <div class="shift-row"><span><strong>Vanguard Tech Hub</strong> (4.6 mi)</span><span>140 staff · Cited</span><span class="pill pill-sky">1-click intro</span></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="ask" hidden>
+      <div class="chat-bubble user">Why did labor jump to 31.4% on Tuesday?</div>
+      <div class="chat-bubble ai">
+        <p><strong>Tuesday net sales were $3,180 (-14% vs. 4-week avg)</strong>, while BOH stayed staffed for a normal 4-person dinner rush. Two closing shifts overlapped 90 minutes past last order, adding <strong>$118 in avoidable labor</strong>.</p>
+        <p class="ai-foot">Suggested action: Trim Tue BOH closer by 1 hr in next week's Mise draft (est. +$470/mo).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-caption">
+    <span>Interactive preview · Click tabs above</span>
+    <span>Sample data</span>
+  </div>
+</div>
+
+<style>
+  .hero-tabs { margin-bottom: 18px; width: 100%; justify-content: space-between; }
+  .hero-tabs .mock-tab { flex: 1; text-align: center; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--gray);
+    border: 1px solid var(--line);
+  }
+  .kpi-hi { background: var(--brand-tint); border-color: #a7f3d0; }
+  .kpi span { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+  .kpi strong { display: block; font-size: 1.45rem; color: var(--ink); line-height: 1.15; margin: 2px 0; }
+  .kpi em { font-style: normal; font-size: 0.74rem; font-weight: 600; }
+  .ok { color: var(--brand-ink); }
+  .mini-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8faf9;
+    border: 1px solid var(--line);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .mini-alert .pill { flex-shrink: 0; margin-top: 1px; }
+  .mise-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .mise-top strong { font-size: 0.96rem; color: var(--ink); }
+  .mise-top .sub { font-size: 0.78rem; color: var(--muted); }
+  .shift-list { display: grid; gap: 8px; margin-bottom: 12px; }
+  .shift-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--gray);
+    font-size: 0.8rem;
+  }
+  .chat-bubble { padding: 12px 14px; border-radius: 14px; font-size: 0.84rem; line-height: 1.5; }
+  .chat-bubble.user { background: var(--ink); color: var(--white); margin-bottom: 10px; font-weight: 600; }
+  .chat-bubble.ai { background: var(--brand-tint); border: 1px solid #a7f3d0; color: var(--ink); }
+  .ai-foot { margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: var(--brand-ink); }
+</style>

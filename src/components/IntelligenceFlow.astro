@@ -1,0 +1,220 @@
+<div class="intel-stack" aria-label="How Restaurant360 AI sits on top of your restaurant data">
+  <!-- Layer 3 (Top): Restaurant360 AI Intelligence Layer -->
+  <div class="intel-top">
+    <div class="intel-chef-wrap">
+      <img src="/images/chef-ask.svg" alt="Restaurant360 AI chef assistant" width="165" height="182" loading="lazy" />
+    </div>
+    <div class="intel-top-copy">
+      <span class="card-tag card-tag-dark">Placed On Top of Your Data</span>
+      <h3>Restaurant360 AI — Your Restaurant Intelligence</h3>
+      <p>
+        An AI assistant woven directly into every corner of your operations. It connects the dots across sales, invoices, labor, reviews, and catering—answering in plain English and drafting next steps while <strong>you stay in control</strong> before anything publishes or sends.
+      </p>
+      <ul class="ops-chips" aria-label="Operations powered by Restaurant360 AI">
+        <li><a href="/sales/">Sales &amp; Prime Cost</a></li>
+        <li><a href="/cogs/">COGS &amp; Watchdog</a></li>
+        <li><a href="/mise/">Mise Scheduling</a></li>
+        <li><a href="/reputation/">Reputation Replies</a></li>
+        <li><a href="/cater360/">Cater360 CRM &amp; Leads</a></li>
+        <li><a href="/ask-360/">Ask 360 &amp; 6 AM Briefs</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Connector showing data flowing upward into Restaurant360 AI -->
+  <div class="intel-connector" aria-hidden="true">
+    <div class="conn-line"></div>
+    <span class="conn-pill">&uarr; Unified daily into one intelligence layer &uarr;</span>
+    <div class="conn-line"></div>
+  </div>
+
+  <!-- Layer 1 (Foundation): We Gather Your Data -->
+  <div class="intel-base">
+    <div class="base-head">
+      <img src="/images/chef-invoice.svg" alt="" width="76" height="84" loading="lazy" />
+      <div>
+        <span class="base-eyebrow">Step 1 · Automatic Ingestion</span>
+        <h4>We gather your scattered restaurant data—nothing to re-enter</h4>
+      </div>
+    </div>
+
+    <div class="source-grid">
+      <div class="source-tile">
+        <strong>POS &amp; Delivery Sales</strong>
+        <span>Revel, Toast, Square, DoorDash, UberEats</span>
+      </div>
+      <div class="source-tile">
+        <strong>Distributor Invoices</strong>
+        <span>Sysco &amp; major food/paper line items</span>
+      </div>
+      <div class="source-tile">
+        <strong>Labor &amp; Schedules</strong>
+        <span>Timecards, OT, availability &amp; GM salary</span>
+      </div>
+      <div class="source-tile">
+        <strong>Guest Reviews</strong>
+        <span>Google, Yelp &amp; private guest surveys</span>
+      </div>
+      <div class="source-tile">
+        <strong>Catering &amp; Territory</strong>
+        <span>POS catering orders, ezCater &amp; local market</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .intel-stack {
+    max-width: 1040px;
+    margin: 0 auto 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .intel-top {
+    position: relative;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding: 32px 34px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(13, 50, 40, 0.92) 55%, rgba(14, 165, 233, 0.16) 100%);
+    border: 1.5px solid rgba(52, 211, 153, 0.48);
+    box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.55);
+  }
+  .intel-chef-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    padding: 12px;
+  }
+  .intel-top-copy h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    color: var(--white);
+    margin: 10px 0 10px;
+  }
+  .intel-top-copy p {
+    color: #d6ebe4;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .intel-top-copy strong { color: var(--white); }
+
+  .ops-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ops-chips a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(110, 231, 183, 0.35);
+    color: #ecfdf5;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .ops-chips a:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #04201a;
+    transform: translateY(-1px);
+  }
+
+  .intel-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 0;
+  }
+  .conn-line {
+    flex: 1;
+    max-width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.55), transparent);
+  }
+  .conn-pill {
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #6ee7b7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .intel-base {
+    padding: 24px 28px 28px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .base-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .base-head img {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 6px;
+  }
+  .base-eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6ee7b7;
+    margin-bottom: 3px;
+  }
+  .base-head h4 {
+    color: var(--white);
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+
+  .source-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .source-tile {
+    padding: 14px 14px;
+    border-radius: 14px;
+    background: rgba(4, 32, 26, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .source-tile strong { color: var(--white); font-size: 0.86rem; line-height: 1.25; }
+  .source-tile span { color: #9ec5b8; font-size: 0.75rem; line-height: 1.4; }
+
+  @media (max-width: 960px) {
+    .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .intel-top { grid-template-columns: 1fr; text-align: left; padding: 24px; }
+    .intel-chef-wrap { width: 140px; }
+  }
+  @media (max-width: 560px) {
+    .source-grid { grid-template-columns: 1fr; }
+    .base-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>

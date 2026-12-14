@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import SalesPrimeMockup from '../components/mockups/SalesPrimeMockup.astro';
+---
+<BaseLayout
+  title="Sales, Prime Cost & Optimization | Restaurant360 AI"
+  description="Track daily net sales, third-party delivery commissions, true labor cost, and prime cost targets—plus what-if profit simulators and a ranked AI Playbook."
+  canonicalPath="/sales/"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Sales, Prime Cost &amp; Optimization</p>
+        <h1>Know your true prime cost every single morning</h1>
+        <p class="lead">
+          Waiting until month-end P&amp;Ls means discovering margin leaks four weeks too late. Restaurant360 AI unifies POS sales, third-party commissions, food &amp; paper invoices, and true labor—including salaried managers—into one daily command view.
+        </p>
+        <ul class="stats-row">
+          <li><b>&le;25%</b><span>Food target</span></li>
+          <li><b>&le;4.5%</b><span>Paper target</span></li>
+          <li><b>&le;28%</b><span>True labor</span></li>
+          <li><b>&lt;60%</b><span>Prime ceiling</span></li>
+        </ul>
+        <div class="cta-row" style="margin-top: 24px;">
+          <a class="btn btn-primary btn-lg" href="#contact">Get a free prime cost review</a>
+          <a class="btn btn-ghost" href="/cogs/">Next: COGS &amp; Inventory &rarr;</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <SalesPrimeMockup />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Beyond Static POS Reports</p>
+        <h2>What your POS leaves out of the profit picture</h2>
+        <p class="section-sub">Standard POS dashboards show gross sales and hourly clock-ins—missing the exact costs that decide whether a week was actually profitable.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">True Labor Engine</span>
+          <h3>Hourly + Overtime + Salaried GM</h3>
+          <p>POS timecards omit salaried managers. Restaurant360 AI blends hourly punches, overtime premiums, and daily amortized GM salary so your labor % matches reality.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Channel &amp; 3P Visibility</span>
+          <h3>See what delivery apps really cost</h3>
+          <p>Track in-store, direct online, catering, and third-party channels (DoorDash, UberEats, Postmates) side by side—including real commission drag and period-over-period shifts.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">PMIX &amp; Hourly Flow</span>
+          <h3>Spot menu winners and slow hours</h3>
+          <p>Drill into top sellers, hourly sales curves, and day-of-week trends so prep, pricing, and staffing align with real guest demand.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow-dark">Optimization &amp; AI Playbook</p>
+        <h2>Four what-if simulators + one ranked monthly action plan</h2>
+        <p class="section-sub">Test decisions against your real numbers before changing a single menu price or shift.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card-dark">
+          <h3>Menu pricing</h3>
+          <p>Model price adjustments on your top sellers with conservative volume elasticity to see projected monthly profit lift.</p>
+        </article>
+        <article class="card-dark">
+          <h3>Labor schedule</h3>
+          <p>Compare sales per labor hour by day of week and pinpoint the exact overtime hours leaking the most cash.</p>
+        </article>
+        <article class="card-dark">
+          <h3>COGS &amp; purchasing</h3>
+          <p>Measure distributor spend against your food and paper targets and simulate what renegotiated pricing saves.</p>
+        </article>
+        <article class="card-dark">
+          <h3>Delivery mix</h3>
+          <p>Quantify third-party commission leakage and calculate the exact dollars recovered by converting orders to direct.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    heading="See your true prime cost on one of your stores"
+    subheading="We connect your POS and distributor invoices with you and walk through your daily prime cost and top AI Playbook opportunities."
+    defaultInterest="Sales, Prime Cost & COGS"
+  />
+</BaseLayout>

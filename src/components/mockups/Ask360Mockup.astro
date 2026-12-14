@@ -1,0 +1,92 @@
+<div class="mockup mockup-dark" data-tabs-root>
+  <div class="mockup-bar">
+    <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span>Ask 360 — Live Store Copilot &amp; 360 Canvas</span>
+    <span class="pill pill-green">RBAC Enforced</span>
+  </div>
+
+  <div class="mockup-body">
+    <div class="mock-tabs ask-tabs" role="tablist">
+      <button type="button" class="mock-tab active" role="tab" aria-selected="true" data-tab="q1">Labor spike?</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="q2">Sysco inflation?</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="q3">Catering VIPs?</button>
+    </div>
+
+    <div data-panel="q1">
+      <div class="ask-q">"Why was labor 32.1% yesterday and who hit overtime?"</div>
+      <div class="ask-a">
+        <p><strong>Net sales dipped 11% ($3,410)</strong> while 2 closing shifts ran 50 minutes past close. Total OT for the pay period is <strong>6.4 hrs</strong> across 2 staff members.</p>
+        <div class="canvas-mini">
+          <div><span>Thu Actual Labor</span><strong>32.1%</strong></div>
+          <div><span>Target Ceiling</span><strong>28.0%</strong></div>
+          <div><span>Recoverable</span><strong>$142</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-panel="q2" hidden>
+      <div class="ask-q">"Show me our top 3 distributor price increases over the last 90 days."</div>
+      <div class="ask-a">
+        <p><strong>360 Canvas generated a 90-day variance table:</strong> Chicken breast (+8.1%, +$195/mo), frying oil (+6.4%, +$110/mo), and teriyaki glaze (+4.2%, +$64/mo).</p>
+        <div class="canvas-mini">
+          <div><span>Monthly Drift</span><strong>+$369</strong></div>
+          <div><span>Annualized</span><strong>$4,428</strong></div>
+          <div><span>Vendor</span><strong>Sysco</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-panel="q3" hidden>
+      <div class="ask-q">"Which VIP catering accounts haven't ordered in 30+ days?"</div>
+      <div class="ask-a">
+        <p><strong>3 VIP accounts are overdue</strong> ($11,400 combined LTV): RiverPoint Logistics (42d), Peak Dental Group (36d), and Westside Auto (33d).</p>
+        <div class="canvas-mini">
+          <div><span>Overdue VIPs</span><strong>3 accts</strong></div>
+          <div><span>Combined LTV</span><strong>$11.4k</strong></div>
+          <div><span>Next Step</span><strong>Cater360</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-caption">
+    <span>Click a question above · Live tools over your real store data</span>
+    <span>Sample data</span>
+  </div>
+</div>
+
+<style>
+  .ask-tabs { margin-bottom: 14px; background: rgba(255, 255, 255, 0.08); }
+  .ask-tabs .mock-tab { color: #b9d4cb; }
+  .ask-tabs .mock-tab.active { background: var(--brand); color: #04201a; }
+  .ask-q {
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .ask-a {
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    font-size: 0.83rem;
+    color: #e6f2ee;
+  }
+  .canvas-mini {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .canvas-mini > div {
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .canvas-mini span { display: block; font-size: 0.7rem; color: #9ec5b8; }
+  .canvas-mini strong { font-size: 1rem; color: #6ee7b7; }
+</style>

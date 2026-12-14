@@ -1,0 +1,123 @@
+---
+const path = Astro.url.pathname;
+const navLinks = [
+  { href: '/sales/', label: 'Sales & Prime Cost' },
+  { href: '/cogs/', label: 'COGS' },
+  { href: '/mise/', label: 'Mise' },
+  { href: '/reputation/', label: 'Reputation' },
+  { href: '/cater360/', label: 'Cater360' },
+  { href: '/ask-360/', label: 'Ask 360' },
+];
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/" aria-label="Restaurant360 AI home">
+      <img src="/assets/logo-light.svg" alt="" width="38" height="38" />
+      <span>Restaurant360 <b>AI</b></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      {navLinks.map((item) => (
+        <a href={item.href} class:list={[{ active: path === item.href }]}>{item.label}</a>
+      ))}
+    </nav>
+
+    <a class="btn btn-primary btn-sm header-cta" href="#contact">Free review</a>
+    <a class="login-link" href="https://app.restaurant360ai.com/">Have an account? <u>Log in</u></a>
+
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div class="container mobile-inner">
+      <div class="mobile-links">
+        {navLinks.map((item) => (
+          <a href={item.href} class:list={[{ active: path === item.href }]}>{item.label}</a>
+        ))}
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="mobile-footer">
+        <a class="btn btn-primary btn-block" href="#contact">Get a free prime cost review</a>
+        <a class="btn btn-ghost btn-block" href="https://app.restaurant360ai.com/">Have an account? Log in</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #eceff1;
+  }
+  .bar { display: flex; align-items: center; gap: 22px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--ink); flex-shrink: 0; }
+  .brand b { color: var(--brand-ink); }
+  .desktop-nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+  .desktop-nav a { font-size: 0.92rem; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .desktop-nav a:hover, .desktop-nav a.active { color: var(--brand-ink); font-weight: 600; }
+  .header-cta { flex-shrink: 0; }
+  .login-link { font-size: 0.78rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+  .login-link u { text-underline-offset: 2px; }
+  .login-link:hover { color: var(--brand-ink); }
+
+  .menu-toggle {
+    display: none;
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--white);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .menu-toggle span { width: 18px; height: 2px; background: var(--ink); border-radius: 2px; }
+
+  .mobile-drawer {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .mobile-links { display: grid; gap: 6px; margin-bottom: 16px; }
+  .mobile-links a { padding: 10px 14px; border-radius: 10px; background: var(--gray); font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+  .mobile-links a.active { background: var(--brand-tint); color: var(--brand-ink); }
+  .mobile-footer { display: grid; gap: 10px; }
+
+  @media (max-width: 1080px) {
+    .desktop-nav, .login-link { display: none; }
+    .header-cta { margin-left: auto; }
+    .menu-toggle { display: inline-flex; margin-left: 0; }
+  }
+  @media (max-width: 480px) {
+    .header-cta { display: none; }
+    .menu-toggle { margin-left: auto; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  if (toggle && drawer) {
+    toggle.addEventListener('click', () => {
+      const open = !drawer.hidden;
+      drawer.hidden = open;
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        drawer.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

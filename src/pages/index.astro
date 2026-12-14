@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import IntelligenceFlow from '../components/IntelligenceFlow.astro';
+import HeroOSMockup from '../components/mockups/HeroOSMockup.astro';
+import MiseScheduleMockup from '../components/mockups/MiseScheduleMockup.astro';
+import Cater360Mockup from '../components/mockups/Cater360Mockup.astro';
+import CogsWatchdogMockup from '../components/mockups/CogsWatchdogMockup.astro';
+import ReputationMockup from '../components/mockups/ReputationMockup.astro';
+
+const modules = [
+  {
+    href: '/sales/',
+    tag: 'Operations',
+    title: 'Sales, Prime Cost & Optimization',
+    desc: 'Daily net sales, third-party delivery commissions, true labor (hourly + salaried GM), what-if profit simulators, and a ranked AI Playbook.',
+    cta: 'Explore Sales & Prime Cost',
+  },
+  {
+    href: '/cogs/',
+    tag: 'Purchasing',
+    title: 'COGS & Inventory',
+    desc: 'Shipment calendar, itemized Sysco & distributor invoices, catch-weight auditing, burn trends, and instant Price Watchdog alerts.',
+    cta: 'Explore COGS & Inventory',
+  },
+  {
+    href: '/mise/',
+    tag: 'AI Scheduling',
+    title: 'Worker Schedule with Mise',
+    desc: 'Mise en place for your team: POS demand forecasting, cost-minimizing shift optimization, plain-English AI tweaks, SMS digests, and PDFs.',
+    cta: 'Meet Mise Scheduling',
+  },
+  {
+    href: '/reputation/',
+    tag: 'Guest Experience',
+    title: 'Reputation',
+    desc: 'Protect local search ranking and repeat visits. Unify Google, Yelp, and private guest surveys with brand-voice AI reply drafts.',
+    cta: 'Explore Reputation',
+  },
+  {
+    href: '/cater360/',
+    tag: 'Growth · Standalone-Capable',
+    title: 'Cater360 CRM & AI Leads',
+    desc: 'Territory map with 3/5/10-mile rings, cited AI lead discovery, corporate CRM synced with POS orders, AI quotes, and 1-click outreach.',
+    cta: 'Explore Cater360',
+  },
+  {
+    href: '/ask-360/',
+    tag: 'AI Core',
+    title: 'Ask 360 & Autonomous Agents',
+    desc: 'Ask any store question in plain English, generate charts on 360 Canvas, and get 6:00 AM executive briefings and payroll pre-flight audits.',
+    cta: 'Explore Ask 360',
+  },
+];
+---
+<BaseLayout
+  title="Restaurant360 AI | Know your true prime cost, every day"
+  description="Know your true prime cost, every day—plus AI-first operations for sales, COGS, Mise worker scheduling, guest reputation, Cater360 CRM & lead generation, and Ask 360."
+  canonicalPath="/"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">AI-first platform for independent restaurants, franchisees &amp; multi-unit groups</p>
+        <h1>Know your true prime cost, every day</h1>
+        <p class="hero-kicker">Plus AI built into every shift, invoice, guest review, and catering lead.</p>
+        <p class="lead">
+          Your POS sales, Sysco &amp; distributor invoices, and true labor in one place—now expanded with <strong>Mise</strong> AI worker scheduling, guest reputation management, <strong>Cater360</strong> CRM &amp; lead generation, and <strong>Ask 360</strong> in plain English.
+        </p>
+        <ul class="stats-row" aria-label="Default prime cost benchmarks">
+          <li><b>&le;25%</b><span>Food cost</span></li>
+          <li><b>&le;4.5%</b><span>Paper cost</span></li>
+          <li><b>&le;28%</b><span>True labor</span></li>
+          <li><b>&lt;60%</b><span>Prime cost</span></li>
+        </ul>
+        <p class="fine" style="margin-bottom: 22px;">Default targets, as a percent of net sales. Yours to change.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#contact">Get a free prime cost review</a>
+          <a class="btn btn-ghost" href="#platform">Explore all 6 capabilities</a>
+        </div>
+        <p class="fine" style="margin-top: 12px;">We connect one of your stores and show you the numbers. Start with one module or the full suite—no commitment.</p>
+      </div>
+
+      <div class="hero-visual">
+        <HeroOSMockup />
+        <img class="mascot-badge" src="/images/chef-wave.svg" alt="" width="160" height="176" />
+      </div>
+    </div>
+  </section>
+
+  <section id="ai-first" class="section band-dark">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow-dark">Our AI-First Approach</p>
+        <h2>We gather your data, then place Restaurant360 AI right on top</h2>
+        <p class="section-sub">
+          Instead of logging into five disconnected portals, Restaurant360 AI unifies your store data underneath and becomes an intelligent assistant across every part of your restaurant operations.
+        </p>
+      </div>
+
+      <IntelligenceFlow />
+
+      <div class="grid-4">
+        <article class="card-dark">
+          <span class="card-tag card-tag-dark">Proactive</span>
+          <h3>Acts before margin leaks</h3>
+          <p>Price Watchdog flags distributor hikes the day an invoice lands, and Morning Briefings summarize yesterday's store performance at 6:00 AM.</p>
+        </article>
+        <article class="card-dark">
+          <span class="card-tag card-tag-dark">Explainable</span>
+          <h3>Shows the why, not just the what</h3>
+          <p>Whether Mise trims an overtime shift or Ask 360 explains a Tuesday labor spike, every recommendation cites your real POS and invoice numbers.</p>
+        </article>
+        <article class="card-dark">
+          <span class="card-tag card-tag-dark">Human-in-the-Loop</span>
+          <h3>Zero surprises for staff or guests</h3>
+          <p>Schedules wait for diff review, catering outreach waits for 1-click approval, and review replies wait for your edit before anything goes out.</p>
+        </article>
+        <article class="card-dark">
+          <span class="card-tag card-tag-dark">Modular</span>
+          <h3>Start where it hurts most</h3>
+          <p>Turn on Cater360 standalone to grow corporate catering today, or connect POS, invoices, and labor for the complete AI operating system.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="platform" class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">One Platform · Six Core Modules</p>
+        <h2>Everything your store needs to protect margin and grow</h2>
+        <p class="section-sub">
+          Click into any module to see how Restaurant360 AI replaces spreadsheets, disconnected portals, and guesswork.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {modules.map((m) => (
+          <a href={m.href} class="card card-link">
+            <span class="card-tag">{m.tag}</span>
+            <h3>{m.title}</h3>
+            <p class="fine" style="font-size: 0.94rem;">{m.desc}</p>
+            <span class="card-arrow">{m.cta} &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-tint">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Worker Scheduling · Meet Mise</p>
+        <h2>Mise: <em>mise en place</em> for your team schedule</h2>
+        <p class="tagline">Everything in its place—before the week starts.</p>
+        <p class="problem">Hand-building schedules takes hours and still drifts into overtime on slow Tuesdays or under-staffed Friday rushes.</p>
+        <p>
+          <strong>Mise</strong> combines your POS demand history with mathematical shift optimization (OR-Tools) and plain-English AI tweaks. You review the exact diff before publishing, then send clean SMS digests and print a wall-ready PDF in one click.
+        </p>
+        <ul class="ticks">
+          <li>Forecasts hourly demand from POS history and year-over-year patterns</li>
+          <li>Respects availability, cross-training, time-off, and overtime caps</li>
+          <li>Wage-private by design: AI never sees raw employee hourly rates</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/mise/">See how Mise works</a>
+          <a class="btn btn-outline" href="#contact">Book a Mise demo</a>
+        </div>
+      </div>
+      <div class="split-visual">
+        <MiseScheduleMockup />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split reverse">
+      <div>
+        <p class="eyebrow">Cater360 · Standalone or Full Suite</p>
+        <h2>Turn catering into a predictable AI-powered growth engine</h2>
+        <p class="tagline">Find local corporate buyers, quote faster, and win repeat orders.</p>
+        <p class="problem">Most restaurants treat catering as passive order-taking—and lose track of high-value repeat accounts or pay steep marketplace fees.</p>
+        <p>
+          <strong>Cater360</strong> maps every delivery customer inside 3, 5, and 10-mile rings, runs deep web research to surface cited local prospects (clinics, offices, schools), builds menu-priced PDF quotes, and manages 1-click-approval outreach from your own verified domain.
+        </p>
+        <ul class="ticks">
+          <li>Interactive territory map with customer LTV bubbles &amp; AI prospect layer</li>
+          <li>Every AI-discovered lead includes a verified public source citation</li>
+          <li>Available as a standalone module or fully connected to your store ops</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/cater360/">Explore Cater360</a>
+          <a class="btn btn-outline" href="#contact">Try Cater360 standalone</a>
+        </div>
+      </div>
+      <div class="split-visual">
+        <Cater360Mockup />
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-gray">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">COGS &amp; Price Watchdog</p>
+        <h2>Catch distributor price hikes the day the invoice lands</h2>
+        <p class="tagline">Every shipment. Every line item. Every catch weight.</p>
+        <p>
+          Nobody has time to compare fourteen invoice lines on a busy Thursday. Restaurant360 AI ingests Sysco and distributor deliveries automatically, verifies catch weights, tracks inventory depletion, and alerts you the moment a key ingredient creeps above its 90-day average.
+        </p>
+        <ul class="ticks">
+          <li>Shipment calendar with itemized invoices and catch-weight checks</li>
+          <li>Burn trends, estimated days on hand, and par overrides</li>
+          <li>Instant Price Watchdog alerts with monthly dollar impact</li>
+        </ul>
+        <a class="btn btn-outline" href="/cogs/">Explore COGS &amp; Inventory</a>
+      </div>
+      <div class="split-visual">
+        <CogsWatchdogMockup />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split reverse">
+      <div>
+        <p class="eyebrow">Reputation Management</p>
+        <h2>Your online reputation is a revenue channel, not a vanity metric</h2>
+        <p class="tagline">Every unanswered review costs local search visibility and repeat guests.</p>
+        <p>
+          Diners check Google and Yelp before choosing where to eat—and corporate admins check ratings before booking a $1,000 catering order. Restaurant360 AI unifies Google, Yelp, and private guest surveys into one inbox so you catch kitchen drift early and reply to every guest in minutes with brand-voice AI drafts.
+        </p>
+        <ul class="ticks">
+          <li>Google, Yelp, and private surveys side by side with a needs-reply queue</li>
+          <li>AI drafts thoughtful, on-brand replies you review before posting</li>
+          <li>Private surveys surface operational issues before they become 1-star reviews</li>
+        </ul>
+        <a class="btn btn-outline" href="/reputation/">Why Reputation matters &rarr;</a>
+      </div>
+      <div class="split-visual">
+        <ReputationMockup />
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section band-tint">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">White-Glove Onboarding</p>
+        <h2>From disconnected systems to AI-powered ops in three steps</h2>
+        <p class="section-sub">You don't wire anything up yourself. Our team handles the setup with you.</p>
+      </div>
+
+      <ol class="steps-grid">
+        <li>
+          <span class="step-num">1</span>
+          <h3>Connect your stack</h3>
+          <p>Point us at the POS, distributor, and review platforms you already use—or start with Cater360 standalone with zero POS wiring required.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>See your real numbers</h3>
+          <p>Daily prime cost, true labor (including salaried GM load), itemized invoice history, and catering territory maps come online automatically.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>Act with 1-click AI control</h3>
+          <p>Approve Mise shift drafts, catch Sysco price hikes, reply to guest reviews, send Cater360 quotes, and ask Ask 360 anything in plain English.</p>
+        </li>
+      </ol>
+
+      <div class="eco-bar" aria-label="Supported restaurant ecosystem">
+        <span class="eco-label">Works with your ecosystem</span>
+        <ul class="eco-pills">
+          <li>Revel POS</li>
+          <li>Toast</li>
+          <li>Square</li>
+          <li>Sysco &amp; Major Distributors</li>
+          <li>DoorDash</li>
+          <li>UberEats</li>
+          <li>ezCater</li>
+          <li>Google Reviews</li>
+          <li>Yelp</li>
+        </ul>
+        <span class="fine" style="margin-left: auto;">We handle the setup with you.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions operators ask first</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Will the AI ever publish a schedule, text staff, or email customers without my approval?</summary>
+          <p>Never. Human-in-the-loop control is built into every workflow. Mise generates draft schedules that wait for your diff review before publishing or texting staff; Cater360 outreach sequences require 1-click approval; and Reputation reply drafts wait for your review and edit before posting.</p>
+        </details>
+        <details>
+          <summary>Can we start with just one module, like Cater360 or Prime Cost?</summary>
+          <p>Yes. Modules can be enabled per store and per user. Many operators start with Cater360 standalone to grow corporate catering right away, or start with Sales &amp; COGS to lock down prime cost, then expand to Mise scheduling and Reputation when ready.</p>
+        </details>
+        <details>
+          <summary>Is my store data and employee wage information safe?</summary>
+          <p>Yes. Role-based access control (owner, manager, shift lead, member) is enforced on the server. In Mise, the optimization solver uses hourly wages server-side, while the AI explanation layer never receives raw employee wage figures.</p>
+        </details>
+        <details>
+          <summary>Is Restaurant360 AI for single-unit restaurants or multi-unit groups?</summary>
+          <p>Both. Independent single-unit owners use it to save hours every week and stop margin leaks, while franchisees and multi-unit groups use it to standardize prime cost, scheduling, reputation, and catering growth across every location.</p>
+        </details>
+        <details>
+          <summary>How does pricing work?</summary>
+          <p>Pricing is straightforward and per location, based on the modules you turn on. Book a free review and we will connect a store with you and share a tailored quote.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>

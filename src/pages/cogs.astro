@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import CogsWatchdogMockup from '../components/mockups/CogsWatchdogMockup.astro';
+---
+<BaseLayout
+  title="COGS, Inventory & Price Watchdog | Restaurant360 AI"
+  description="Automate Sysco and distributor invoice tracking, catch-weight auditing, inventory depletion estimates, and instant Price Watchdog alerts."
+  canonicalPath="/cogs/"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">COGS &amp; Inventory</p>
+        <h1>Every invoice. Every line item. Every price hike caught.</h1>
+        <p class="lead">
+          Distributor prices creep quietly—a few cents per pound on chicken, a few dollars per case on oil—until food cost jumps 3 points overnight. Restaurant360 AI audits every delivery automatically so you act before the next order goes in.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#contact">See Price Watchdog on your invoices</a>
+          <a class="btn btn-ghost" href="/mise/">Next: Mise Scheduling &rarr;</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <CogsWatchdogMockup />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Built for Busy Kitchens</p>
+        <h2>From shipment calendar to line-item accountability</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Automated Ingestion</span>
+          <h3>Shipment calendar &amp; itemized invoices</h3>
+          <p>See every Sysco and distributor delivery on a clean calendar. Click any shipment to inspect every food and paper line item without hunting through portals or paper binders.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Catch-Weight Auditing</span>
+          <h3>Verify invoiced weights against sales</h3>
+          <p>Match invoiced catch weights and quantities against POS product mix depletions to spot portion drift, kitchen waste, or distributor billing errors early.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Depletion &amp; Pars</span>
+          <h3>Burn trends &amp; par overrides</h3>
+          <p>Track estimated days on hand for core proteins, produce, and packaging—with custom par overrides and clean CSV exports for accounting.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container split">
+      <div>
+        <p class="eyebrow-dark">Autonomous Price Watchdog</p>
+        <h2>Sysco raised chicken 8%. You know the day the truck arrives.</h2>
+        <p style="margin-top: 16px;">
+          Our Price Watchdog agent compares every incoming invoice line against its 90-day moving average. Instead of discovering inflation a month later, you get the item, old price, new price, and annualized run-rate impact immediately—so you can push back on your rep or adjust menu pricing with confidence.
+        </p>
+        <ul class="ticks">
+          <li>Monitors food and paper categories separately against your targets (&le;25% food, &le;4.5% paper)</li>
+          <li>Surfaces alerts inside the dashboard, Morning Executive Briefing, and Ask 360</li>
+          <li>Zero manual invoice typing or spreadsheet maintenance</li>
+        </ul>
+      </div>
+      <div class="card-dark" style="padding: 32px;">
+        <span class="card-tag card-tag-dark">Sample Watchdog Alert</span>
+        <h3 style="margin-top: 6px;">Chicken Breast, 40 lb Case</h3>
+        <p style="font-size: 1.5rem; color: #fff; font-weight: 800; margin: 10px 0;">
+          <s style="color: #8cb5a7; font-weight: 500;">$2.10/lb</s> &rarr; $2.27/lb <span style="color: #fda4af; font-size: 1rem;">+8.1%</span>
+        </p>
+        <p><strong>Run-rate impact:</strong> +$195/month (+$2,340/year) at your current 30-day usage volume.</p>
+        <p class="fine" style="color: #8cb5a7; margin-top: 8px;">Sample alert for illustration.</p>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    heading="Run Price Watchdog on your recent distributor invoices"
+    subheading="Connect one store with our team and see where vendor price creep is quietly eroding your food and paper margins."
+    defaultInterest="Sales, Prime Cost & COGS"
+  />
+</BaseLayout>

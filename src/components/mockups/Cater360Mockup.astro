@@ -1,0 +1,131 @@
+<div class="mockup" data-tabs-root>
+  <div class="mockup-bar">
+    <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span>Cater360 — Territory Map &amp; AI Lead Finder</span>
+    <span class="pill pill-green">Standalone-Capable</span>
+  </div>
+
+  <div class="mockup-body">
+    <div class="mock-tabs cater-tabs" role="tablist">
+      <button type="button" class="mock-tab active" role="tab" aria-selected="true" data-tab="map">Territory Map</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="quote">AI Quote Builder</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="outreach">1-Click Outreach</button>
+    </div>
+
+    <div data-panel="map">
+      <div class="map-stage" aria-label="Sample territory map with 3, 5 and 10 mile rings">
+        <div class="ring r10"><span>10 mi</span></div>
+        <div class="ring r5"><span>5 mi</span></div>
+        <div class="ring r3"><span>3 mi</span></div>
+        <div class="pin pin-store" title="Your Restaurant">★ Store</div>
+        <div class="pin pin-vip" style="top: 26%; left: 22%;">VIP · $4.8k</div>
+        <div class="pin pin-lead" style="top: 24%; right: 16%;">AI Lead · Clinic</div>
+        <div class="pin pin-lapsed" style="bottom: 24%; left: 18%;">Overdue · 42d</div>
+        <div class="pin pin-lead" style="bottom: 22%; right: 20%;">AI Lead · Campus</div>
+      </div>
+      <div class="lead-card">
+        <div>
+          <strong>Summit Orthopedic Clinic · 2.1 mi away</strong>
+          <p>85 staff · Cited from public office directory &amp; weekly grand rounds schedule · Dedupe verified</p>
+        </div>
+        <span class="pill pill-green">High Fit</span>
+      </div>
+    </div>
+
+    <div data-panel="quote" hidden>
+      <div class="quote-box">
+        <div class="q-head"><strong>Branded Catering Proposal · 45 Guests</strong><span class="pill pill-green">$742.50</span></div>
+        <div class="q-row"><span>3× Chicken Teriyaki Catering Trays</span><strong>$435.00</strong></div>
+        <div class="q-row"><span>2× Spicy Tofu &amp; Veggie Trays (GF/Vegan)</span><strong>$210.00</strong></div>
+        <div class="q-row"><span>Steamed Rice, Utensils &amp; Setup Kit</span><strong>$97.50</strong></div>
+        <p class="q-note">Priced automatically from your store catering menu · Generates branded PDF · Moves contact to <em>Quoted</em> on send.</p>
+      </div>
+    </div>
+
+    <div data-panel="outreach" hidden>
+      <div class="quote-box">
+        <div class="q-head"><strong>Sequence Step 2 · Pending Your Approval</strong><span class="pill pill-sky">Verified Store Domain</span></div>
+        <p class="q-msg">"Hi Sarah — saw Summit Ortho is hosting Q4 staff training next week. We're 2 miles away and can deliver hot, individually labeled trays with zero setup hassle. Want a quick 45-person menu?"</p>
+        <div class="q-foot">
+          <span class="pill pill-green">1-Click Approve &amp; Send</span>
+          <small>Auto-pauses on reply, order, or unsubscribe · Masked ezCater emails blocked</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-caption">
+    <span>Syncs POS catering orders · Deep web research with citations</span>
+    <span>Sample data</span>
+  </div>
+</div>
+
+<style>
+  .cater-tabs { margin-bottom: 14px; }
+  .map-stage {
+    position: relative;
+    height: 185px;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 0%, rgba(14, 165, 233, 0.06) 60%, #f1f6f4 100%);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px dashed rgba(4, 120, 87, 0.32);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ring span {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 0 5px;
+    border-radius: 4px;
+  }
+  .r3 { width: 88px; height: 88px; }
+  .r5 { width: 152px; height: 152px; }
+  .r10 { width: 230px; height: 230px; }
+  .pin {
+    position: absolute;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(10, 42, 34, 0.15);
+    white-space: nowrap;
+  }
+  .pin-store { left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--ink); color: var(--white); }
+  .pin-vip { background: var(--brand); color: #04201a; }
+  .pin-lead { background: #0ea5e9; color: var(--white); }
+  .pin-lapsed { background: #f59e0b; color: #2b1800; }
+  .lead-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--gray);
+    border: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .lead-card p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .quote-box { padding: 14px; border-radius: 12px; background: var(--gray); border: 1px solid var(--line); font-size: 0.82rem; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .q-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .q-note { margin-top: 10px; font-size: 0.76rem; color: var(--muted); }
+  .q-msg { background: var(--white); border: 1px solid var(--line); padding: 11px 13px; border-radius: 10px; margin-bottom: 10px; color: var(--ink); }
+  .q-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .q-foot small { font-size: 0.72rem; color: var(--muted); }
+</style>

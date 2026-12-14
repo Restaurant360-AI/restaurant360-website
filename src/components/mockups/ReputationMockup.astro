@@ -1,0 +1,66 @@
+<div class="mockup" data-tabs-root>
+  <div class="mockup-bar">
+    <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span>Reputation Inbox — Unified Guest Voice</span>
+    <span class="pill pill-amber">3 Needs Reply</span>
+  </div>
+
+  <div class="mockup-body">
+    <div class="mock-tabs rep-tabs" role="tablist">
+      <button type="button" class="mock-tab active" role="tab" aria-selected="true" data-tab="google">Google (3★)</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="yelp">Yelp (5★)</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="survey">Private Survey</button>
+    </div>
+
+    <div data-panel="google">
+      <div class="rev-card">
+        <div class="rev-meta"><strong>Google Review · ★★★☆☆</strong><span>2 hours ago</span></div>
+        <p>"Food was hot and flavorful as always, but pickup took 15 minutes past the quoted time during Friday lunch."</p>
+      </div>
+      <div class="draft-card">
+        <div class="rev-meta"><span class="pill pill-green">AI Draft · Ready for your edit</span><span>Brand voice</span></div>
+        <p>"Thank you for the honest note—we're glad the food hit the mark, and we're sorry for the Friday lunch wait. We've adjusted our midday prep staffing so pickup stays right on time. We'd love to welcome you back soon."</p>
+      </div>
+    </div>
+
+    <div data-panel="yelp" hidden>
+      <div class="rev-card">
+        <div class="rev-meta"><strong>Yelp Review · ★★★★★</strong><span>Yesterday</span></div>
+        <p>"Ordered catering trays for our 40-person clinic lunch. Everything arrived labeled, hot, and 10 minutes early!"</p>
+      </div>
+      <div class="draft-card">
+        <div class="rev-meta"><span class="pill pill-green">AI Draft · Ready for your edit</span><span>Catering win</span></div>
+        <p>"So glad your clinic team loved the spread! Thank you for trusting us with your lunch—reach out anytime when your next team meeting comes up."</p>
+      </div>
+    </div>
+
+    <div data-panel="survey" hidden>
+      <div class="rev-card">
+        <div class="rev-meta"><strong>Private Guest Survey · 2/5</strong><span>Ops Alert</span></div>
+        <p>"Teriyaki sauce cup was missing from my DoorDash bag tonight."</p>
+      </div>
+      <div class="draft-card">
+        <div class="rev-meta"><span class="pill pill-sky">Caught Before Public Review</span><span>Ops Signal</span></div>
+        <p>Flagged in Morning Briefing as a recurring 3P expo check item—giving your GM a chance to fix the line check and make it right privately.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-caption">
+    <span>AI drafts in your tone · Nothing posts without approval</span>
+    <span>Sample data</span>
+  </div>
+</div>
+
+<style>
+  .rep-tabs { margin-bottom: 14px; }
+  .rev-card, .draft-card {
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+  .rev-card { background: var(--gray); border: 1px solid var(--line); margin-bottom: 10px; }
+  .draft-card { background: var(--brand-tint); border: 1px solid #a7f3d0; color: var(--ink); }
+  .rev-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.76rem; color: var(--muted); }
+</style>

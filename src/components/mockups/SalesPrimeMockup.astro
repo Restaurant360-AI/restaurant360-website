@@ -1,0 +1,86 @@
+<div class="mockup" data-tabs-root>
+  <div class="mockup-bar">
+    <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span>Sales, Prime Cost &amp; Optimization</span>
+    <span class="pill pill-green">Updated Daily</span>
+  </div>
+
+  <div class="mockup-body">
+    <div class="mock-tabs sales-tabs" role="tablist">
+      <button type="button" class="mock-tab active" role="tab" aria-selected="true" data-tab="channels">Channel &amp; 3P Mix</button>
+      <button type="button" class="mock-tab" role="tab" aria-selected="false" data-tab="playbook">AI Playbook</button>
+    </div>
+
+    <div data-panel="channels">
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-head"><span>In-Store &amp; Direct Online</span><strong>$64,200 (68%) · 0% comm.</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 68%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>Catering (Direct + Portal)</span><strong>$14,150 (15%) · High margin</strong></div>
+          <div class="bar-track"><div class="bar-fill sky" style="width: 34%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>DoorDash / UberEats / Postmates</span><strong>$16,050 (17%) · -$3,690 fees</strong></div>
+          <div class="bar-track"><div class="bar-fill amber" style="width: 40%"></div></div>
+        </div>
+      </div>
+      <div class="sim-box">
+        <strong>What-if simulator:</strong> Moving 25% of 3P orders to direct ordering recovers <strong>~$920/mo</strong> in net profit.
+      </div>
+    </div>
+
+    <div data-panel="playbook" hidden>
+      <div class="play-list">
+        <div class="play-card">
+          <div>
+            <span class="pill pill-green">#1 Priority · +$1,140/mo</span>
+            <strong>Trim Friday &amp; Saturday OT overlap</strong>
+            <p>Move two BOH closers 45 min later in Mise to match actual 8 PM ticket drop-off.</p>
+          </div>
+        </div>
+        <div class="play-card">
+          <div>
+            <span class="pill pill-sky">#2 Priority · +$780/mo</span>
+            <strong>Re-price top 3 high-velocity bowls (+$0.50)</strong>
+            <p>Offsets recent protein inflation with conservative -2% elasticity modeled.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-caption">
+    <span>True labor includes hourly, OT &amp; amortized GM salary</span>
+    <span>Sample data</span>
+  </div>
+</div>
+
+<style>
+  .sales-tabs { margin-bottom: 16px; }
+  .bar-list { display: grid; gap: 14px; margin-bottom: 16px; }
+  .bar-head { display: flex; justify-content: space-between; gap: 10px; font-size: 0.8rem; margin-bottom: 6px; }
+  .bar-head strong { color: var(--ink); }
+  .bar-track { height: 10px; border-radius: 999px; background: var(--gray); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+  .bar-fill.sky { background: #0ea5e9; }
+  .bar-fill.amber { background: #f59e0b; }
+  .sim-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--brand-tint);
+    border: 1px solid #a7f3d0;
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+  .play-list { display: grid; gap: 10px; }
+  .play-card {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--gray);
+    border: 1px solid var(--line);
+  }
+  .play-card strong { display: block; margin: 6px 0 3px; font-size: 0.92rem; color: var(--ink); }
+  .play-card p { font-size: 0.8rem; color: var(--muted); }
+</style>

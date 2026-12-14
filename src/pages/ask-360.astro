@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Ask360Mockup from '../components/mockups/Ask360Mockup.astro';
+---
+<BaseLayout
+  title="Ask 360 & Autonomous Agents | Restaurant360 AI"
+  description="Chat with your store data in plain English, generate charts on 360 Canvas, and deploy autonomous agents for 6:00 AM executive briefings, invoice watchdogs, and payroll pre-flight audits."
+  canonicalPath="/ask-360/"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Ask 360 &amp; Autonomous Agents</p>
+        <h1>Ask any store question in plain English. Get the answer—and the why.</h1>
+        <p class="lead">
+          The answer is already in your POS, invoices, schedule, and catering CRM—but finding it shouldn't take an hour in spreadsheets. <strong>Ask 360</strong> connects live tools over your store data, builds charts on <strong>360 Canvas</strong>, and works alongside autonomous background agents.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#contact">See Ask 360 in a demo</a>
+          <a class="btn btn-ghost" href="/sales/">Explore Sales &amp; Prime Cost &rarr;</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <Ask360Mockup />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Autonomous Operational Agents</p>
+        <h2>Background agents that do the morning busywork for you</h2>
+        <p class="section-sub">General managers spend 5–10 hours a week compiling reports, auditing clock-ins, and checking invoices. Our agents run on schedule and alert you only when action is needed.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-tag">Daily · 6:00 AM</span>
+          <h3>Morning Executive Briefing Agent</h3>
+          <p>Delivers yesterday's net sales, true labor % vs. target, estimated COGS margin, overtime flags, guest review alerts, and today's scheduled catering deliveries before the doors open.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">On Invoice Receipt</span>
+          <h3>Distributor Price Watchdog Agent</h3>
+          <p>Audits every incoming Sysco and distributor invoice line against 90-day averages and alerts you to price hikes with exact monthly run-rate dollar impact.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Pre-Shift</span>
+          <h3>Demand &amp; Kitchen Prep Forecast Agent</h3>
+          <p>Combines historical day-of-week sales curves and active Cater360 orders to guide prep volume and staffing targets—cutting over-prep waste.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Pay Period End</span>
+          <h3>Payroll Audit &amp; Pre-Flight Agent</h3>
+          <p>Flags missed clock-outs, unauthorized overtime hours, and timecard anomalies before payroll runs so you fix errors cleanly ahead of submission.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow-dark">360 Canvas &amp; Governance</p>
+        <h2>Built for owners, managers, and shift leads—with strict server-side security</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card-dark">
+          <h3>360 Canvas</h3>
+          <p>Turn a plain-English sentence into a clean KPI card, comparison table, or trend chart in seconds—no SQL or BI analyst required.</p>
+        </article>
+        <article class="card-dark">
+          <h3>Cross-module intelligence</h3>
+          <p>Ask 360 spans Sales, COGS, Mise draft schedules, Reputation, and Cater360—connecting dots across your entire store in one conversation.</p>
+        </article>
+        <article class="card-dark">
+          <h3>Role-based access control</h3>
+          <p>Owner, manager, shift lead, and member permissions are enforced on the server, so every person sees only the metrics and wage details their role allows.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    heading="See Ask 360 answer questions on your real store data"
+    subheading="Book a free review and we'll walk you through Ask 360, 360 Canvas, and our autonomous briefing and watchdog agents."
+    defaultInterest="Ask 360 & Autonomous Agents"
+  />
+</BaseLayout>

@@ -1,0 +1,202 @@
+---
+interface Props {
+  heading?: string;
+  subheading?: string;
+  defaultInterest?: string;
+}
+
+const {
+  heading = 'Get a free prime cost & AI ops review',
+  subheading = 'Tell us about your restaurants and which modules matter most. We connect one store with you and show you the real numbers—no commitment.',
+  defaultInterest = 'Full AI Platform',
+} = Astro.props;
+
+const interests = [
+  'Full AI Platform',
+  'Sales, Prime Cost & COGS',
+  'Mise AI Worker Scheduling',
+  'Reputation Management',
+  'Cater360 Standalone (Catering CRM & Leads)',
+  'Ask 360 & Autonomous Agents',
+];
+---
+<section id="contact" class="section closing">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow">Start with one store or one module</p>
+      <h2>{heading}</h2>
+      <p class="contact-lead">{subheading}</p>
+      <ul class="ticks">
+        <li>We handle the POS, distributor, and review connections with you</li>
+        <li>See true prime cost, invoice price creep, or live catering territory leads</li>
+        <li>Start with Cater360 standalone or run the full AI OS — priced per location</li>
+      </ul>
+      <p class="fine">Prefer email? Write to <a class="inline-link" href="mailto:inquiry@restaurant360ai.com">inquiry@restaurant360ai.com</a>.</p>
+      <img class="contact-chef" src="/images/chef-thumbs.svg" alt="" width="220" height="243" loading="lazy" />
+    </div>
+
+    <form id="contact-form" class="form" action="https://forms.restaurant360ai.com/inquiry" method="post" novalidate>
+      <h3>Request your free review</h3>
+      <p class="form-sub">No technical setup required on your end.</p>
+
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" autocomplete="name" required maxlength="100" />
+      </div>
+
+      <div class="field">
+        <label for="f-email">Work email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-company">Restaurant / Group <span>(optional)</span></label>
+          <input id="f-company" name="company" autocomplete="organization" maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="f-locations">Locations <span>(optional)</span></label>
+          <input id="f-locations" name="locations" inputmode="numeric" maxlength="20" placeholder="e.g. 1, 5, 12" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-role">I am a</label>
+          <select id="f-role" name="role">
+            <option value="">Choose one</option>
+            <option>Independent owner</option>
+            <option>Franchisee</option>
+            <option>Multi-unit operator</option>
+            <option>General manager</option>
+            <option>Accountant or consultant</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-interest">Interested in</label>
+          <select id="f-interest" name="interest">
+            {interests.map((opt) => (
+              <option value={opt} selected={opt === defaultInterest}>{opt}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-message">What would you like to improve first?</label>
+        <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="e.g. Tracking Sysco price hikes, cutting overtime with Mise, growing corporate catering with Cater360..."></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label>Leave this empty <input name="_hp_company_url" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit">Request my free review</button>
+      <p id="form-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .closing { background: var(--gray); border-top: 1px solid var(--line); }
+  .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; }
+  .contact-lead { margin-top: 14px; color: var(--muted); font-size: 1.04rem; }
+  .contact-chef { margin-top: 24px; pointer-events: none; user-select: none; }
+  .form {
+    padding: 36px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .form h3 { font-size: 1.45rem; margin-bottom: 4px; }
+  .form-sub { margin-bottom: 22px; color: var(--muted); font-size: 0.95rem; }
+  .field { margin-bottom: 15px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+  .field label span { font-weight: 400; color: var(--muted); }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #cdd6d3;
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.96rem;
+  }
+  .field textarea { resize: vertical; min-height: 105px; }
+  .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible {
+    outline: 3px solid rgba(16, 185, 129, 0.3);
+    border-color: var(--brand-ink);
+  }
+  .status { min-height: 1.5em; margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
+  .status.ok { color: var(--brand-ink); font-weight: 600; }
+  .status.error { color: #b91c1c; font-weight: 600; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 960px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact-chef { width: 160px; }
+  }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; }
+    .form { padding: 24px 20px; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = document.getElementById('form-status');
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    const fallback = 'inquiry@restaurant360ai.com';
+
+    const say = (text: string, kind = '') => {
+      if (!status) return;
+      status.textContent = text;
+      status.className = 'status ' + kind;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data: Record<string, string> = {};
+      new FormData(form).forEach((v, k) => {
+        data[k] = String(v);
+      });
+
+      const prefix: string[] = [];
+      if (data.role) prefix.push('I am a: ' + data.role);
+      if (data.interest) prefix.push('Interested in: ' + data.interest);
+      if (prefix.length > 0) {
+        data.message = prefix.join('\n') + '\n\n' + (data.message || '');
+      }
+      delete data.role;
+      delete data.interest;
+
+      if (button) button.disabled = true;
+      say('Sending…');
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok) {
+          form.reset();
+          say(body.message || 'Thanks, we received your inquiry and will follow up shortly.', 'ok');
+        } else {
+          say(body.error || 'Something went wrong. Please email ' + fallback + '.', 'error');
+        }
+      } catch {
+        say('We could not reach the server. Please email ' + fallback + '.', 'error');
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
+</script>

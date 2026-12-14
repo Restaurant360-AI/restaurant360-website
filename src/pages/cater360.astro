@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Cater360Mockup from '../components/mockups/Cater360Mockup.astro';
+---
+<BaseLayout
+  title="Cater360 — AI Catering CRM, Territory Map & Lead Generation | Restaurant360 AI"
+  description="Turn catering into a proactive growth engine with Cater360: interactive territory map, cited AI lead discovery, corporate CRM synced with POS orders, AI quotes, and 1-click outreach. Available standalone or in the full suite."
+  canonicalPath="/cater360/"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Cater360 · Standalone or Full Suite</p>
+        <h1>Turn catering from passive orders into an AI-powered growth channel</h1>
+        <p class="lead">
+          Catering is one of the highest-margin revenue streams in a restaurant—yet most stores wait for the phone to ring. <strong>Cater360</strong> maps your delivery territory, finds cited local corporate prospects with AI, builds menu-priced PDF quotes, and manages 1-click-approval outreach.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#contact">See Cater360 on your territory</a>
+          <a class="btn btn-ghost" href="/ask-360/">Next: Ask 360 &amp; Agents &rarr;</a>
+        </div>
+        <p class="fine" style="margin-top: 14px;">Can run completely standalone—or fully integrated with Restaurant360 AI sales, prep, and Morning Briefings.</p>
+      </div>
+
+      <div class="hero-visual">
+        <Cater360Mockup />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Five Integrated Growth Modules</p>
+        <h2>Everything you need to find, quote, and retain catering accounts</h2>
+        <p class="section-sub">Toggle sub-modules per store and per user—built for owners, GMs, and catering coordinators.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">1. Territory Map</span>
+          <h3>Overview &amp; 3/5/10-mile delivery map</h3>
+          <p>Visualize every catering customer by segment and lifetime value (LTV) with 3, 5, and 10-mile radius rings, an AI prospect layer, <em>Search this area for leads</em>, and Today's AI Action Queue.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">2. Contacts &amp; Accounts CRM</span>
+          <h3>POS order sync &amp; corporate accounts</h3>
+          <p>One clean CRM for POS customers and new prospects grouped into corporate accounts. Track lifecycle stages (Prospect &rarr; Quoted &rarr; VIP / Lapsed), itemized order history, AI call prep, and note summaries.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">3. AI Lead Finder</span>
+          <h3>Deep web research with real citations</h3>
+          <p>Run territory playbooks (medical offices, corporate campuses, schools, events) or enable the Weekly Scout. Every lead includes a reachable public source citation and dedupe check—never junk lists.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">4. Orders &amp; AI Quote Builder</span>
+          <h3>Menu-priced tray proposals in seconds</h3>
+          <p>Generate accurate tray proposals priced directly from your store's catering menu, export a branded PDF, and send via email—automatically moving the contact to <em>Quoted</em>.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">5. Outreach &amp; Sequences</span>
+          <h3>1-click approval on your own domain</h3>
+          <p>Send email from your store's verified domain (with CAN-SPAM footer &amp; unsubscribe) and SMS follow-ups. Every sequence touch waits for 1-click human approval and auto-pauses on reply or new order.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Built-in Guardrails</span>
+          <h3>Compliance &amp; marketplace safety</h3>
+          <p>Masked third-party marketplace emails (like ezCater) are automatically blocked from outreach, suppression lists are strictly enforced, and nothing is written back to your POS data lake.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container split">
+      <div>
+        <p class="eyebrow-dark">Connected to Operations (When You Want It)</p>
+        <h2>Start with Cater360 standalone—or connect it to your entire store</h2>
+        <p style="margin-top: 16px;">
+          A restaurant can launch <strong>Cater360 alone</strong> to immediately build a corporate catering pipeline. And when you run the full Restaurant360 AI suite, upcoming catering orders automatically flow into your <strong>6:00 AM Morning Briefing</strong>, <strong>Mise staffing demand</strong>, and <strong>Ask 360</strong>.
+        </p>
+        <ul class="ticks">
+          <li>Daily one-way POS catering sync + on-demand <em>Sync Now</em></li>
+          <li>Ask 360 answers questions like "Which VIP catering accounts are overdue to reorder?"</li>
+          <li>Prep and staffing forecasts automatically account for big catering days</li>
+        </ul>
+      </div>
+      <div class="card-dark" style="padding: 32px;">
+        <span class="card-tag card-tag-dark">Sample Territory KPIs</span>
+        <h3 style="margin-top: 8px;">What operators track on day one</h3>
+        <ul class="ticks" style="margin-bottom: 0;">
+          <li><strong>Repeat Rate &amp; AOV:</strong> Know which corporate accounts reorder every month</li>
+          <li><strong>Overdue Re-orders:</strong> Catch VIP buyers who haven't ordered in 30+ days before they drift</li>
+          <li><strong>Pipeline &amp; Conversion:</strong> Track every AI-researched prospect from quote to closed tray order</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    heading="See live AI catering leads around your restaurant"
+    subheading="Book a Cater360 demo and we'll map a sample territory around your store—whether you want Cater360 standalone or the full suite."
+    defaultInterest="Cater360 Standalone (Catering CRM & Leads)"
+  />
+</BaseLayout>

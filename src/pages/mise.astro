@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import MiseScheduleMockup from '../components/mockups/MiseScheduleMockup.astro';
+---
+<BaseLayout
+  title="Mise — AI Worker Scheduling for Restaurants | Restaurant360 AI"
+  description="Meet Mise, the AI schedule generator that brings mise en place to your team schedule. Forecast demand from POS history, minimize overtime, tweak in plain English, and publish with zero surprises."
+  canonicalPath="/mise/"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Worker Scheduling · Meet Mise</p>
+        <h1>Mise: <em>mise en place</em> for your team schedule</h1>
+        <p class="lead">
+          In a great kitchen, <em>mise en place</em> means everything is prepped and in its right place before service begins. <strong>Mise</strong> brings that same discipline to labor—turning POS order history, staff availability, and labor targets into a ready-to-review schedule in minutes.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#contact">See Mise in action</a>
+          <a class="btn btn-ghost" href="/reputation/">Next: Reputation &rarr;</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <MiseScheduleMockup />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why Use Mise?</p>
+        <h2>Hand-built schedules silently leak thousands in labor</h2>
+        <p class="section-sub">
+          Managers spend 3–5 hours a week juggling spreadsheets, text messages, and sticky notes—and still end up over-staffed on slow Tuesdays, slammed on Friday nights, and paying avoidable overtime.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Demand Forecasting</span>
+          <h3>Staff for actual orders, not gut feel</h3>
+          <p>Mise reads your daily and hourly POS history—plus year-over-year patterns and upcoming catering orders—so Tuesday slow shifts aren't staffed like Friday dinner.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Mathematical Optimization</span>
+          <h3>Minimizes labor cost &amp; overtime</h3>
+          <p>Powered by Google OR-Tools CP-SAT optimization, Mise assigns BOH and FOH shifts to meet coverage minimums while respecting availability, cross-training, target hours, and approved time off.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Explainable AI Tweaks</span>
+          <h3>Refine drafts in plain English</h3>
+          <p>Need to swap a Sunday closer or add an opener for a large catering pickup? Tell Mise in plain English (in the schedule UI or Ask 360) and see the labor impact immediately.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow-dark">How Mise Works</p>
+        <h2>Four steps from blank week to published schedule</h2>
+        <p class="section-sub">Built so you stay 100% in control and never surprise an employee.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card-dark">
+          <span class="card-tag card-tag-dark">Step 1</span>
+          <h3>Forecast coverage</h3>
+          <p>Choose any 1–14 day window. Mise projects hourly order demand and recommends BOH/FOH headcount you can adjust first.</p>
+        </article>
+        <article class="card-dark">
+          <span class="card-tag card-tag-dark">Step 2</span>
+          <h3>Solve &amp; explain</h3>
+          <p>The solver assigns your team at lowest valid labor cost while the AI explains trade-offs without exposing raw employee wages.</p>
+        </article>
+        <article class="card-dark">
+          <span class="card-tag card-tag-dark">Step 3</span>
+          <h3>Review the diff</h3>
+          <p>Compare the draft side-by-side against existing shifts, projected labor %, and overtime hours. Nothing touches live shifts yet.</p>
+        </article>
+        <article class="card-dark">
+          <span class="card-tag card-tag-dark">Step 4</span>
+          <h3>Publish, text &amp; print</h3>
+          <p>Publish in one click to update the schedule, send clean SMS shift digests to staff, and export a printable PDF for the store wall.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-tint">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Built for Real Floor Operations</p>
+        <h2>Day-to-day scheduling tools your team actually uses</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Open shifts &amp; time-off coverage</h3>
+          <p>Track time-off requests, post open shifts for eligible team members, and lock past shifts cleanly so payroll audits stay accurate.</p>
+        </article>
+        <article class="card">
+          <h3>Month, Week &amp; Day Timeline views</h3>
+          <p>Inspect coverage at a glance across Month inline-expand, Week grid, or interactive Day Timeline—responsive on phones for managers on the floor.</p>
+        </article>
+        <article class="card">
+          <h3>Strict wage privacy &amp; accuracy tracking</h3>
+          <p>Raw hourly wages stay server-side (never sent to the LLM), role permissions control who sees cost, and post-week accuracy reports self-correct future forecasts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    heading="See how much labor and time Mise saves your store"
+    subheading="We'll walk you through generating a real draft schedule using your store's demand patterns and staffing rules."
+    defaultInterest="Mise AI Worker Scheduling"
+  />
+</BaseLayout>
