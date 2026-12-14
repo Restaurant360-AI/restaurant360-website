@@ -94,6 +94,7 @@ const interests = [
 
       <button class="btn btn-primary btn-block" type="submit">Request my free review</button>
       <p id="form-status" class="status" role="status" aria-live="polite"></p>
+      <p class="form-legal">By submitting, you agree to our <a class="inline-link" href="/privacy/">Privacy Policy</a>. We use your details only to reply to you.</p>
     </form>
   </div>
 </section>
@@ -134,6 +135,7 @@ const interests = [
   .status { min-height: 1.5em; margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
   .status.ok { color: var(--brand-ink); font-weight: 600; }
   .status.error { color: #b91c1c; font-weight: 600; }
+  .form-legal { margin: 8px 0 0; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   @media (max-width: 960px) {
     .contact-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -167,6 +169,7 @@ const interests = [
         data[k] = String(v);
       });
 
+      const interest = data.interest || '';
       const prefix: string[] = [];
       if (data.role) prefix.push('I am a: ' + data.role);
       if (data.interest) prefix.push('Interested in: ' + data.interest);
@@ -187,16 +190,21 @@ const interests = [
         });
         const body = await res.json().catch(() => ({}));
         if (res.ok) {
-          form.reset();
+          // Hand the lead to /thank-you/, which records the conversion once.
+          try {
+            sessionStorage.setItem('r360_lead_pending', JSON.stringify({ interest, at: Date.now() }));
+          } catch { /* storage blocked: the thank-you page still works */ }
           say(body.message || 'Thanks, we received your inquiry and will follow up shortly.', 'ok');
+          form.reset();
+          window.location.assign('/thank-you/?src=' + encodeURIComponent(window.location.pathname));
+          return;
         } else {
           say(body.error || 'Something went wrong. Please email ' + fallback + '.', 'error');
         }
       } catch {
         say('We could not reach the server. Please email ' + fallback + '.', 'error');
-      } finally {
-        if (button) button.disabled = false;
       }
+      if (button) button.disabled = false;
     });
   }
 </script>

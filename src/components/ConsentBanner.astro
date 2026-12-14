@@ -1,0 +1,85 @@
+---
+/**
+ * Cookie consent banner wired to Google Consent Mode v2.
+ * Defaults are set to 'denied' in BaseLayout before gtag.js loads; this banner
+ * stores the visitor's choice and sends a consent update. Rendered only when a
+ * Google tag is configured (see src/config/analytics.ts).
+ */
+---
+<div id="consent-banner" class="consent" role="region" aria-label="Cookie choices" hidden>
+  <p>
+    We use cookies from Google to measure site visits and the performance of our ads.
+    Nothing is set until you choose. <a class="inline-link" href="/privacy/#cookies">Privacy policy</a>
+  </p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-consent="denied">Reject</button>
+    <button type="button" class="btn btn-primary btn-sm" data-consent="granted">Accept</button>
+  </div>
+</div>
+
+<style>
+  .consent {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 100;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px 24px;
+    padding: 18px 22px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; flex: 1; line-height: 1.5; }
+  .consent-actions { display: flex; gap: 10px; flex-shrink: 0; }
+  @media (max-width: 600px) {
+    .consent { flex-direction: column; align-items: stretch; padding: 16px; }
+    .consent-actions > * { flex: 1; }
+  }
+</style>
+
+<script>
+  const KEY = 'r360_consent';
+  const banner = document.getElementById('consent-banner');
+
+  const read = (): string | null => {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  };
+
+  const apply = (choice: 'granted' | 'denied') => {
+    try { localStorage.setItem(KEY, choice); } catch { /* private mode: choice lasts this page only */ }
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    w.gtag?.('consent', 'update', {
+      ad_storage: choice,
+      ad_user_data: choice,
+      ad_personalization: choice,
+      analytics_storage: choice,
+    });
+    if (banner) banner.hidden = true;
+  };
+
+  if (banner) {
+    if (!read()) banner.hidden = false;
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((btn) => {
+      btn.addEventListener('click', () => apply(btn.dataset.consent === 'granted' ? 'granted' : 'denied'));
+    });
+  }
+
+  // Footer "Cookie settings" reopens the banner.
+  document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!banner) return;
+      banner.hidden = false;
+      banner.querySelector<HTMLButtonElement>('[data-consent="granted"]')?.focus();
+    });
+  });
+</script>

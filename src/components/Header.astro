@@ -1,4 +1,9 @@
 ---
+interface Props {
+  /** '#contact' on pages with a contact form, '/#contact' elsewhere. */
+  contactHref?: string;
+}
+const { contactHref = '#contact' } = Astro.props;
 const path = Astro.url.pathname;
 const navLinks = [
   { href: '/sales/', label: 'Sales & Prime Cost' },
@@ -22,7 +27,7 @@ const navLinks = [
       ))}
     </nav>
 
-    <a class="btn btn-primary btn-sm header-cta" href="#contact">Free review</a>
+    <a class="btn btn-primary btn-sm header-cta" href={contactHref}>Free review</a>
     <a class="login-link" href="https://app.restaurant360ai.com/">Have an account? <u>Log in</u></a>
 
     <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -39,7 +44,7 @@ const navLinks = [
         <a href="/#faq">FAQ</a>
       </div>
       <div class="mobile-footer">
-        <a class="btn btn-primary btn-block" href="#contact">Get a free prime cost review</a>
+        <a class="btn btn-primary btn-block" href={contactHref}>Get a free prime cost review</a>
         <a class="btn btn-ghost btn-block" href="https://app.restaurant360ai.com/">Have an account? Log in</a>
       </div>
     </div>
