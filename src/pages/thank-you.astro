@@ -30,6 +30,31 @@ import { GA4_ID, ADS_LEAD_SEND_TO } from '../config/analytics';
       <p class="fine">Something urgent? Email <a class="inline-link" href="mailto:inquiry@restaurant360ai.com">inquiry@restaurant360ai.com</a>.</p>
     </div>
   </section>
+
+  <!-- Lead conversion: fires once per real submission (the form sets r360_lead_pending). -->
+  <script is:inline define:vars={{ GA4_ID, ADS_LEAD_SEND_TO }}>
+    (function () {
+      var pending = null;
+      try {
+        pending = JSON.parse(sessionStorage.getItem('r360_lead_pending') || 'null');
+        sessionStorage.removeItem('r360_lead_pending');
+      } catch (e) {}
+      // Ignore direct visits, refreshes, and stale flags (older than 10 minutes).
+      if (!pending || Date.now() - (pending.at || 0) > 10 * 60 * 1000) return;
+      if (typeof window.gtag !== 'function') return;
+
+      var src = new URLSearchParams(window.location.search).get('src') || '';
+      if (ADS_LEAD_SEND_TO) {
+        window.gtag('event', 'conversion', { send_to: ADS_LEAD_SEND_TO });
+      }
+      if (GA4_ID) {
+        window.gtag('event', 'generate_lead', {
+          form_location: src.slice(0, 100),
+          interest: String(pending.interest || '').slice(0, 100),
+        });
+      }
+    })();
+  </script>
 </BaseLayout>
 
 <style>
@@ -50,28 +75,3 @@ import { GA4_ID, ADS_LEAD_SEND_TO } from '../config/analytics';
   }
   .ty-cta { justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
 </style>
-
-<!-- Lead conversion: fires once per real submission (the form sets r360_lead_pending). -->
-<script is:inline define:vars={{ GA4_ID, ADS_LEAD_SEND_TO }}>
-  (function () {
-    var pending = null;
-    try {
-      pending = JSON.parse(sessionStorage.getItem('r360_lead_pending') || 'null');
-      sessionStorage.removeItem('r360_lead_pending');
-    } catch (e) {}
-    // Ignore direct visits, refreshes, and stale flags (older than 10 minutes).
-    if (!pending || Date.now() - (pending.at || 0) > 10 * 60 * 1000) return;
-    if (typeof window.gtag !== 'function') return;
-
-    var src = new URLSearchParams(window.location.search).get('src') || '';
-    if (ADS_LEAD_SEND_TO) {
-      window.gtag('event', 'conversion', { send_to: ADS_LEAD_SEND_TO });
-    }
-    if (GA4_ID) {
-      window.gtag('event', 'generate_lead', {
-        form_location: src.slice(0, 100),
-        interest: String(pending.interest || '').slice(0, 100),
-      });
-    }
-  })();
-</script>

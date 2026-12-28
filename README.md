@@ -40,7 +40,8 @@ Variables). They're public IDs, not secrets:
 | `PUBLIC_ADS_LEAD_LABEL` | `AbC-dEfGh` | With `PUBLIC_ADS_ID`, fires the lead conversion on `/thank-you/` |
 | `PUBLIC_GSC_VERIFICATION` | token | Emits the Search Console `google-site-verification` meta tag |
 
-When the variables are empty, the site sends no tracking data and shows no banner. Consent Mode v2 defaults everything to
-`denied` until the visitor clicks Accept. After a successful contact-form submit, the visitor is redirected to
+When the variables are empty, the site sends no tracking data and shows no banner. Consent Mode v2 defaults to `denied`
+in the EEA, UK, and Switzerland (until the visitor clicks Accept) and `granted` elsewhere unless the visitor clicks
+Reject. After a successful contact-form submit, the visitor is redirected to
 `/thank-you/?src=<page>`, which fires `conversion` and `generate_lead` once per real submission. Refreshing the page or
 visiting it directly doesn't fire them again. Try it locally with `PUBLIC_GA4_ID=G-TEST123 npm run dev`.
