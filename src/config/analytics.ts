@@ -27,3 +27,13 @@ export const ADS_LEAD_SEND_TO = ADS_ID && ADS_LEAD_LABEL ? `${ADS_ID}/${ADS_LEAD
 
 /** localStorage key holding the visitor's cookie choice: 'granted' | 'denied'. */
 export const CONSENT_KEY = 'r360_consent';
+
+/**
+ * ISO 3166-1 alpha-2 region codes where Consent Mode v2 defaults to 'denied'
+ * until the visitor opts in (27 EU member states + IS, LI, NO + GB + CH).
+ */
+export const EEA_UK_CH_REGIONS: readonly string[] = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR',
+  'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK',
+  'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+];

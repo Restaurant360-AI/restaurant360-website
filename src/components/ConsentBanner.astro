@@ -1,15 +1,17 @@
 ---
 /**
  * Cookie consent banner wired to Google Consent Mode v2.
- * Defaults are set to 'denied' in BaseLayout before gtag.js loads; this banner
- * stores the visitor's choice and sends a consent update. Rendered only when a
- * Google tag is configured (see src/config/analytics.ts).
+ * Defaults are set to 'denied' in EEA/UK/CH and 'granted' elsewhere in
+ * BaseLayout before gtag.js loads; this banner stores the visitor's choice and
+ * sends a consent update. Rendered only when a Google tag is configured (see
+ * src/config/analytics.ts).
  */
 ---
 <div id="consent-banner" class="consent" role="region" aria-label="Cookie choices" hidden>
   <p>
-    We use cookies from Google to measure site visits and the performance of our ads.
-    Nothing is set until you choose. <a class="inline-link" href="/privacy/#cookies">Privacy policy</a>
+    We use cookies from Google to measure site visits and ad performance.
+    In the EEA, UK, and Switzerland, cookies stay off until you accept. You can reject them anytime.
+    <a class="inline-link" href="/privacy/#cookies">Privacy policy</a>
   </p>
   <div class="consent-actions">
     <button type="button" class="btn btn-ghost btn-sm" data-consent="denied">Reject</button>

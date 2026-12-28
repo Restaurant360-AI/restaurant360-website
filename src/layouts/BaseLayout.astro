@@ -10,6 +10,7 @@ import {
   TRACKING_ENABLED,
   GTAG_LOADER_ID,
   CONSENT_KEY,
+  EEA_UK_CH_REGIONS,
 } from '../config/analytics';
 
 interface Props {
@@ -50,8 +51,8 @@ const canonicalUrl = new URL(canonicalPath, 'https://restaurant360ai.com').toStr
   <link rel="preload" href="/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
   {TRACKING_ENABLED && (
     <>
-      {/* Consent Mode v2: deny by default, then restore a stored choice, before gtag.js loads. */}
-      <script is:inline define:vars={{ GA4_ID, ADS_ID, CONSENT_KEY }}>
+      {/* Consent Mode v2: deny by default in EEA/UK/CH, grant elsewhere, then apply any stored choice before gtag.js loads. */}
+      <script is:inline define:vars={{ GA4_ID, ADS_ID, CONSENT_KEY, EEA_UK_CH_REGIONS }}>
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
         gtag('consent', 'default', {
@@ -59,16 +60,23 @@ const canonicalUrl = new URL(canonicalPath, 'https://restaurant360ai.com').toStr
           ad_user_data: 'denied',
           ad_personalization: 'denied',
           analytics_storage: 'denied',
+          region: EEA_UK_CH_REGIONS,
           wait_for_update: 500,
+        });
+        gtag('consent', 'default', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted',
         });
         var stored = null;
         try { stored = localStorage.getItem(CONSENT_KEY); } catch (e) {}
-        if (stored === 'granted') {
+        if (stored === 'granted' || stored === 'denied') {
           gtag('consent', 'update', {
-            ad_storage: 'granted',
-            ad_user_data: 'granted',
-            ad_personalization: 'granted',
-            analytics_storage: 'granted',
+            ad_storage: stored,
+            ad_user_data: stored,
+            ad_personalization: stored,
+            analytics_storage: stored,
           });
         }
         gtag('js', new Date());
